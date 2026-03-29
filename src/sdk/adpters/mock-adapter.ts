@@ -134,11 +134,11 @@ export function createMockAdapter(): SuperBrasilSdk {
         return created;
       },
 
-       async updateRole(membershipId: string, role: MiniAppMemberRole) {
+      async updateRole(membershipId: string, role: MiniAppMemberRole) {
         const members = readMembers();
         const next = members.map((member) =>
           member.id === membershipId
-            ? { ...member, role, updatedAt: new Date().toISOString() }
+            ? { ...member, role, updatedAt: new Date().toISOString() } as MiniAppMember
             : member
         );
         writeMembers(next);
@@ -148,11 +148,11 @@ export function createMockAdapter(): SuperBrasilSdk {
         const members = readMembers();
         const next = members.map((member) =>
           member.id === membershipId
-            ? { ...member, status: "INACTIVE", updatedAt: new Date().toISOString() }
+            ? { ...member, status: "INACTIVE", updatedAt: new Date().toISOString() } as MiniAppMember
             : member
         );
         writeMembers(next);
       },
     },
   };
-}
+} 
